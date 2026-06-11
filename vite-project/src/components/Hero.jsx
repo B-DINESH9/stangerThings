@@ -11,11 +11,14 @@ const Hero = () => {
     const hero = heroRef.current
     const reveal = revealRef.current
 
+    if (!hero || !reveal) return;
+
     let mouseX = 0
     let mouseY = 0
     let x = 0
     let y = 0
     let visible = false
+    let animationFrameId;
 
     const animate = () => {
       x += (mouseX - x) * 0.05
@@ -24,7 +27,7 @@ const Hero = () => {
       reveal.style.setProperty('--x', `${x}px`)
       reveal.style.setProperty('--y', `${y}px`)
 
-      requestAnimationFrame(animate)
+      animationFrameId = requestAnimationFrame(animate)
     }
 
     animate()
@@ -51,6 +54,7 @@ const Hero = () => {
     return () => {
       hero.removeEventListener('mousemove', move)
       hero.removeEventListener('mouseleave', leave)
+      cancelAnimationFrame(animationFrameId)
     }
   }, [])
 
